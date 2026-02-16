@@ -1,0 +1,134 @@
+@charset "UTF-8";
+.iconos a {
+  text-align: center;
+  padding-bottom: 0px;
+  margin-right: 10px;
+  color: #2c2e2c;
+}
+
+.sep {
+  margin-bottom: 2%;
+}
+
+.ban {
+  display: flex;
+  margin-top: 4%;
+  margin-bottom: 4%;
+}
+
+.banner {
+  width: 75%;
+  height: 320px;
+  text-align: center;
+  padding-top: 0%;
+  background-image: url();
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin: 0 auto;
+  max-width: 1200px auto;
+  border-radius: 7px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
+    gap: 25px;
+}
+
+
+.card {
+  
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  background: white;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-text {
+  flex-grow: 1;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+.btn-danger {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  border: none;
+  border-radius: 12px;
+  padding: 8px 18px;
+  transition: 0.3s;
+  width: 50%;
+}
+
+.btn-danger:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+img {
+  width: 40px;
+  height: 180px;
+  padding-top: 5%;
+  border-radius: 0;
+ 
+}
+
+/* Cambiar el color del botón personalizado */
+.custom-btn {
+  background-color: #ff0000; /* Puedes ajustar el código de color según tus preferencias */
+  border-color: #ff0000; /* Cambia el color del borde si es necesario */
+  color: #ffffff; /* Cambia el color del texto para asegurar la legibilidad en el nuevo fondo */
+}
+
+.footer {
+  background-color: #000000;
+  color: #d2d0de;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.pie {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.pie div {
+  width: 10rem;
+  margin: 0 10px;
+}
+
+.pie p {
+  font-size: 16px;
+  color: #d2d0de;
+  line-height: 1.5;
+  padding-top: 8%;
+  margin-bottom: 20px;
+  width: 8 px;
+  text-align: justify;
+}
+
+.ul-f {
+  color: #d2d0de;
+  padding: 0;
+  margin-top: 3px;
+  list-style-type: none;
+  text-decoration: none;
+}
+
+/*# sourceMappingURL=style.css.map */

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/1cab0d5683.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./CSS/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato&family=Mooli&family=Roboto:ital,wght@0,700;1,100&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <title>Proyecto-MV</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style type="text/css">
+        /* Estilos generales que se aplicarán en todas las pantallas */
+        /* Estilo general para dispositivos grandes (pantallas de escritorio) */
+      /* ===== RESET ===== */
+
+
+/* ===== NAVBAR ===== */
+.navbar {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.navbar-brand p {
+  font-size: 28px !important;
+  font-weight: bold;
+  color: #111827 !important;
+  padding-left: 2rem !important;
+}
+
+.nav-link {
+  color: #374151 !important;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: #2563eb !important;
+
+
+}
+
+
+/* ===== HERO / CAROUSEL ===== */
+
+
+.carousel-item {
+  position: relative;
+  height: 550px;
+}
+.carousel-item img {
+  border-radius: 20px;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+    /* ajusta la altura aquí */
+}
+.carousel-item::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* top:0 right:0 bottom:0 left:0 */
+  background: rgba(0, 0, 0, 0.5); /* ajusta la oscuridad aquí */
+  z-index: 1;
+}
+
+.carousel-caption {
+  z-index: 2; /* para que el texto quede sobre el sombreado */
+}
+
+
+
+/* ===== CARDS ===== */
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
+    gap: 25px;
+}
+
+
+.card {
+  
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  background: white;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-text {
+  flex-grow: 1;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+}
+
+.til {
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.card-text {
+  color: #6b7280;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  border: none;
+  border-radius: 12px;
+  padding: 8px 18px;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.btn-danger:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+
+
+
+
+
+  /* Media query para pantallas pequeñas (hasta 600px) */
+        @media screen and (max-width: 600px) {
+
+            
+            .container {
+                width: 100%;
+                margin-top: 10%;
+                
+               
+            }
+
+           .card-container {
+        grid-template-columns: 1fr;   /* 1 sola columna */
+        gap: 25px;                    /* separación entre cards */
+        margin-top: 6%;
+    }
+
+            .card {
+                width: 100%;
+                padding: 0;
+                
+            }
+
+            .card:hover {
+                transform: none;
+            }
+
+           
+
+            .mapa {
+                display: none;
+            }
+            .btn-danger{
+                width: 100%;
+            }
+            
+
+        }
+        @media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    .container {
+        width: 95%;
+        margin-top: 8%;
+    }
+    
+
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-top: 5%;
+    }
+
+    .card {
+        width: 100%;
+        padding: 0;
+    }
+
+    .btn-danger {
+        width: 100%;
+    }
+
+    .mapa iframe {
+        width: 100%;
+        height: 250px;
+    }
+
+}
+
+
+
+    </style>
+
+
+</head>
+
+<body>
+    <header>
+
+
+        <div>
+
+
+            <nav class="navbar navbar-expand-lg navbar-light">
+
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="#">
+      <p class="mb-0"
+        style="font-family: Lobster, cursive; color: #fff; font-size: 37pt;">
+        Bitácora
+      </p>
+    </a>
+
+    <!-- Botón responsive -->
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Contenido -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <!-- Links -->
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Inicio</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="./productos.html">Productos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="./servicios.html">Servicios</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="./nosotros.html">Nosotros</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="./contacto.html">Contacto</a>
+        </li>
+
+        <!-- ÍCONOS A LA DERECHA -->
+        <li class="nav-item d-flex gap-3 ms-lg-4">
+          <a href="#" class="text-primary">
+            <i class="fa-brands fa-square-facebook fa-xl"></i>
+          </a>
+
+          <a href="#" class="text-primary">
+            <i class="fa-brands fa-square-instagram fa-xl"></i>
+          </a>
+
+          <a href="#" class="text-primary">
+            <i class="fa-brands fa-square-whatsapp fa-xl"></i>
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>
+
+            
+
+    </header>
+
+    <div class="container mt-4">
+
+  <div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+    <!-- Indicadores -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner rounded-4 overflow-hidden">
+
+      <div class="carousel-item active">
+        <img src="./img/banner.jpg" class="d-block w-100 carousel-img" alt="Santa Laura">
+        <div class="carousel-caption d-none d-md-block">
+          <h3>Santa Laura</h3>
+          <p>El misterio de una salitrera del pasado</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="./img/banner2.jpg" class="d-block w-100 carousel-img" alt="Machu Picchu">
+        <div class="carousel-caption d-none d-md-block">
+          <h3>Machu Picchu</h3>
+          <p>La magia de la ciudadela Inca</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="./img/banner3.jpg" class="d-block w-100 carousel-img" alt="Río">
+        <div class="carousel-caption d-none d-md-block">
+          <h3>Río de Janeiro</h3>
+          <p>La ciudad maravillosa</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controles -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+
+</div>
+
+
+
+    <div class="sep">
+    </div>
+
+    <div class="container">
+
+
+        <main class="contenido">
+
+
+            <section class="card-container">
+                <div class="card">
+
+                    <div class="card-body">
+                        <img src="./img/valpo.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til">Valparaiso, Chile.</h3>
+                        <p class="card-text ">Valparaíso, conocida como la 'Joyita del Pacífico', es una ciudad
+                            portuaria chilena que cautiva con su encanto bohemio y vistas panorámicas.</p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+
+                    <div class="card-body">
+                        <img src="./img/bellasartes_mx.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til">Ciudad de México.</h3>
+                        <p class="card-text ">La Ciudad de México, vibrante y llena de contrastes, fusiona la riqueza
+                            histórica de sus antiguas civilizaciones con la energía actual de una metrópoli global.</p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+
+                    <div class="card-body">
+                        <img src="./img/saopaulo.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til">Sao Paulo, Brasil.</h3>
+                        <p class="card-text "> Sao Paulo, la ciudad que nunca duerme en Brasil, es un epicentro cultural
+                            y económico. Con rascacielos imponentes y una escena gastronómica vibrante.</p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <img src="./img/rio.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">Río, Brasil.</h3>
+                        <p class="card-text ">Río de Janeiro, conocida como la "Ciudad Maravillosa", es una deslumbrante
+                            metrópoli brasileña que cautiva con sus icónicas playas, festivales animados y su imponente
+                            estatua del Cristo Redentor.</p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <img src="./img/quito.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">Quito, Ecuador.</h3>
+                        <p class="card-text">Quito, la joya de los Andes, combina una rica historia colonial con la
+                            vibrante energía de una metrópolis moderna. Descubre sus calles empedradas, sus imponentes
+                            iglesias y su cultura cautivadora en la capital ecuatoriana.
+                        </p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <img src="./img/san-pedro-atacama.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">San Pedro de Atacama, Chile.</h3>
+                        <p class="card-text ">Descubre la magia de San Pedro de Atacama y permite que esta joya del
+                            desierto te envuelva con su encanto. ¡Una experiencia que te conectará con la naturaleza y
+                            la historia como nunca antes!.</p>
+                        <a href="#" class=" btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+            </section>
+            
+            
+
+        </main>
+    </div>
+    
+    
+    <div>
+        <div class="subscription-banner">
+            <img src="./img/2f23ffb3-fiu-web.png" alt="Suscríbete a nuestro boletín de noticias">
+            <p>Suscríbete a nuestro boletín de noticias y recibe las últimas noticias y ofertas.</p>
+            <form action="subscribe.php" method="post">
+                <input type="email" name="email" placeholder="Tu dirección de correo electrónico">
+                <input type="submit" value="Suscribirse">
+            </form>
+        </div>
+
+
+    </div>
+
+    <footer class="footer">
+        <div class="pie">
+            <div class="mapa">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53262.334399541556!2d-70.69972120609353!3d-33.452018572805734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662d0069af23abb%3A0x879d59f409ed4897!2sSantiago%2C%20Regi%C3%B3n%20Metropolitana!5e0!3m2!1ses!2scl!4v1695518511436!5m2!1ses!2scl"
+                    width="200" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="pie-texto">
+                <h3>Institucional</h3>
+                <p style="text-align: left;">Somos una organización que piensa en ti.<br> Nuestra visión es darte la
+                    oportunidad de elegir tu mejor destino.</p>
+
+            </div>
+            <div>
+                <h3>Dirección</h3>
+                <p>Visítanos en nuestra ubicación principal:</p>
+                <address>
+                    Irarrázabal 1276<br>
+                    Ñuñoa, Santiago<br>
+                    8320000<br>
+                    Chile
+                </address>
+            </div>
+            <div>
+                <h3>Contacto</h3>
+                <p style="text-align: left;">Comunícate con nosotros:</p>
+
+                <ul>
+                    <li><strong>Teléfono:</strong> +56987234321</li>
+                    <li><strong>e-mail:</strong> <a href="mailto:info@tudominio.com">info@tudominio.com</a></li>
+                </ul>
+
+            </div>
+            <div>
+                <h3>RRSS</h3>
+                <p>Conéctate a nuestras redes sociales:</p>
+
+                <ul class="ul-f">
+                    <li><a href="https://www.facebook.com/tu_institucion" class="text-light" target="_blank">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/tu_institucion" class="text-light" target="_blank">Instagram</a></li>
+                    <li><a href="https://api.whatsapp.com/send?phone=56987234321" class="text-light"
+                            target="_blank">WhatsApp</a></li>
+                </ul>
+
+            </div>
+
+
+        </div>
+        <!-- Botón Ir Arriba -->
+        <button onclick="goToTop()" id="goTopBtn" title="Ir Arriba">↑</button>
+    </footer>
+
+  
+
+
+
+
+
+
+
+    <script src="./js/script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

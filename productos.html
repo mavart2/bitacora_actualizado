@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/1cab0d5683.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./CSS/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link
+        href="https://fonts.googleapis.com/css2?family=Lato&family=Mooli&family=Roboto:ital,wght@0,700;1,100&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <title>Proyecto-MV</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style type="text/css">
+        /* Estilos generales que se aplicarán en todas las pantallas */
+        hr {
+            display: none;
+            /* Ajusta el margen según sea necesario */
+        }
+        
+
+        .mapagran {
+            display: none;
+            /* Oculta el elemento <hr> en tamaños de pantalla más pequeños */
+        }
+        .card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
+    gap: 25px;
+}
+
+
+.card {
+  
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  background: white;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-text {
+  flex-grow: 1;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+.btn-danger {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  border: none;
+  border-radius: 12px;
+  padding: 8px 18px;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.btn-danger:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* Media query para pantallas pequeñas (hasta 600px) */
+        @media screen and (max-width: 600px) {
+
+            
+            .container {
+                width: 100%;
+                margin-top: 10%;
+                
+               
+            }
+
+           .card-container {
+        grid-template-columns: 1fr;   /* 1 sola columna */
+        gap: 25px;                    /* separación entre cards */
+        margin-top: 6%;
+    }
+
+            .card {
+                width: 100%;
+                padding: 0;
+                
+            }
+
+            .card:hover {
+                transform: none;
+            }
+
+           
+
+            .mapa {
+                display: none;
+            }
+            .btn-danger{
+                width: 100%;
+            }
+            
+
+        }
+        @media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    .container {
+        width: 95%;
+        margin-top: 8%;
+    }
+    
+
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-top: 5%;
+    }
+
+    .card {
+        width: 100%;
+        padding: 0;
+    }
+
+    .btn-danger {
+        width: 100%;
+    }
+
+    .mapa iframe {
+        width: 100%;
+        height: 250px;
+    }
+
+}
+        
+
+
+
+    </style>
+
+
+</head>
+
+<body>
+    <header>
+
+
+        <div>
+            <nav class="navbar navbar-expand-lg navbar-light">
+
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="#">
+      <p class="mb-0"
+        style="font-family: Lobster, cursive; color: #fff; font-size: 37pt;">
+        Bitácora
+      </p>
+    </a>
+
+    <!-- Botón responsive -->
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Contenido -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <!-- Links -->
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="./index.html">Inicio</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Productos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="./servicios.html">Servicios</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="./nosotros.html">Nosotros</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="./contacto.html">Contacto</a>
+        </li>
+
+        <!-- ÍCONOS A LA DERECHA -->
+        <li class="nav-item d-flex gap-3 ms-lg-4">
+          <a href="#" class="text-primary">
+            <i class="fa-brands fa-square-facebook fa-xl"></i>
+          </a>
+
+          <a href="#" class="text-primary">
+            <i class="fa-brands fa-square-instagram fa-xl"></i>
+          </a>
+
+          <a href="#" class="text-primary">
+            <i class="fa-brands fa-square-whatsapp fa-xl"></i>
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+    </header>
+    <!--banner-->
+    <div class="sep">
+    </div>
+
+
+    <div class="container">
+
+        <main class="contenido mb-4">
+            <section class="card-container">
+                <div class="card">
+                    <div class="card-body">
+                        <img src="./img/cusco.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">Cusco, Perú.</h3>
+                        <p class="card-text ">Cusco, la antigua capital del Imperio Inca, cautiva con su encanto
+                            histórico y arquitectura colonial. Rodeada por majestuosas montañas, es un destino
+                            imprescindible.</p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <img src="./img/castro.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">Castro, Chile.</h3>
+                        <p class="card-text">Castro, ubicada en la Isla Grande de Chiloé, Chile, destaca por sus
+                            palafitos coloridos y su rica tradición cultural. Con vistas a la bahía y encanto costero.
+                        </p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <img src="./img/zacatecas.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">Zacatecas, México.</h3>
+                        <p class="card-text ">Zacatecas, ubicado en el norte de México, es conocido por su rica herencia
+                            colonial, reflejada en sus impresionantes arquitecturas históricas y su vibrante escena
+                            cultural.</p>
+                        <a href="#" class=" btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <div class="card-body">
+                        <img src="./img/valpo.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">Valparaiso, Chile.</h3>
+                        <p class="card-text ">Valparaíso, conocida como la 'Joyita del Pacífico', es una ciudad
+                            portuaria chilena que cautiva con su encanto bohemio y vistas panorámicas.</p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+
+                    <div class="card-body">
+                        <img src="./img/bellasartes_mx.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">Ciudad de México.</h3>
+                        <p class="card-text ">La Ciudad de México, vibrante y llena de contrastes, fusiona la riqueza
+                            histórica de sus antiguas civilizaciones con la energía contemporánea de una metrópoli
+                            global.</p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                
+
+                <div class="card">
+
+                    <div class="card-body">
+                        <img src="./img/saopaulo.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">Sao Paulo, Brasil.</h3>
+                        <p class="card-text "> Sao Paulo, la ciudad que nunca duerme en Brasil, es un epicentro cultural
+                            y económico. Con rascacielos imponentes y una escena gastronómica vibrante.</p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <img src="./img/rio.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">Río, Brasil.</h3>
+                        <p class="card-text ">Río de Janeiro, conocida como la "Ciudad Maravillosa", es una deslumbrante
+                            metrópoli brasileña que cautiva con sus icónicas playas,
+                            festivales animados y su imponente estatua del Cristo Redentor.</p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <img src="./img/quito.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">Quito, Ecuador.</h3>
+                        <p class="card-text">Quito, la joya de los Andes, combina una rica historia colonial con la
+                            vibrante energía de una metrópolis moderna. Descubre sus calles empedradas, sus imponentes
+                            iglesias y su cultura cautivadora en la capital ecuatoriana.
+                        </p>
+                        <a href="#" class="btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <img src="./img/san-pedro-atacama.jpg" class="card-img-top" alt="...">
+
+                        <h3 class="til pt-4">San Pedro de Atacama, Chile.</h3>
+                        <p class="card-text ">Descubre la magia de San Pedro de Atacama y permite que esta joya del
+                            desierto te envuelva con su encanto. ¡Una experiencia que te conectará con la naturaleza y
+                            la historia como nunca antes!.</p>
+                        <a href="#" class=" btn btn-danger">Ver más</a>
+                    </div>
+                </div>
+            </section>
+            
+            
+            
+            
+
+        </main>
+
+    </div>
+
+
+    <div class="mapagran">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d213049.14492683113!2d-70.658521!3d-33.452097!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96626f6a7df81e51%3A0x60cdc26d444b83da!2sRegi%C3%B3n%20Metropolitana!5e0!3m2!1ses!2scl!4v1700350847716!5m2!1ses!2scl"
+            width="100%" height="600" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+
+    <footer class="footer ">
+        <div class="pie">
+            <div class="mapa">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53262.334399541556!2d-70.69972120609353!3d-33.452018572805734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662d0069af23abb%3A0x879d59f409ed4897!2sSantiago%2C%20Regi%C3%B3n%20Metropolitana!5e0!3m2!1ses!2scl!4v1695518511436!5m2!1ses!2scl"
+                    width="200" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="pie-texto">
+                <h3>Institucional</h3>
+                <p style="text-align: left;">Somos una organización que piensa en ti.<br> Nuestra visión es darte la
+                    oportunidad de elegir tu mejor destino.</p>
+
+            </div>
+            <div>
+                <h3>Dirección</h3>
+                <p>Visítanos en nuestra ubicación principal:</p>
+                <address>
+                    Irarrázabal 1276<br>
+                    Ñuñoa, Santiago<br>
+                    8320000<br>
+                    Chile
+                </address>
+            </div>
+            <div>
+                <h3>Contacto</h3>
+                <p style="text-align: left;">Comunícate con nosotros:</p>
+
+                <ul>
+                    <li><strong>Teléfono:</strong> +56987234321</li>
+                    <li><strong>e-mail:</strong> <a href="mailto:info@tudominio.com">info@tudominio.com</a></li>
+                </ul>
+
+            </div>
+            <div>
+                <h3>RRSS</h3>
+                <p>Conéctate a nuestras redes sociales:</p>
+
+                <ul class="ul-f">
+                    <li><a href="https://www.facebook.com/tu_institucion" class="text-light" target="_blank">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/tu_institucion" class="text-light" target="_blank">Instagram</a></li>
+                    <li><a href="https://api.whatsapp.com/send?phone=56987234321" class="text-light"
+                            target="_blank">WhatsApp</a></li>
+                </ul>
+
+            </div>
+
+
+        </div>
+        <!-- Botón Ir Arriba -->
+        <button onclick="goToTop()" id="goTopBtn" title="Ir Arriba">↑</button>
+    </footer>
+
+   
+    <script src="./js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
